@@ -1,0 +1,18 @@
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+// The Dinner Table Argument Line: one sharp, funny sentence arguing an
+// unpopular food opinion. Single sentence, under 25 words, under 180 chars.
+const line =
+  "Mashed potatoes are just baby food adults are allowed to eat in public, and nobody at this table can prove otherwise.";
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
+// Create the output directory if it is missing. Never delete the output
+// directory itself: only clear its contents, one entry at a time.
+mkdirSync(outDir, { recursive: true });
+for (const name of readdirSync(outDir)) {
+  rmSync(join(outDir, name), { recursive: true, force: true });
+}
+
+writeFileSync(join(outDir, "entry.txt"), line, "utf8");
